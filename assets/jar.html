@@ -1,0 +1,466 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>My Jar of Stars</title><style>:root {
+  /* ---- Palette ---- */
+  --paper: #F6F1E4;
+  --paper-deep: #EDE4CE;
+  --ink: #3A3226;
+  --ink-soft: #6B6153;
+  --tape: #E9DFC4;
+  --rosewood: #E8A798;
+  --marigold: #D9A441;
+  --sage: #8FA998;
+  --periwinkle: #8CA0C4;
+  --lilac: #C79FC9;
+  --honey: #E0C36B;
+  --night: #2B2A3D;
+  --night-deep: #201F2E;
+
+  /* ---- Type ---- */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Space Mono", "Courier New", monospace;
+
+  /* ---- Layout ---- */
+  --radius-paper: 3px;
+  --shadow-paper: 0 6px 18px rgba(58, 50, 38, 0.14), 0 1px 3px rgba(58, 50, 38, 0.1);
+  --max-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(217, 164, 65, 0.06), transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(143, 169, 152, 0.07), transparent 45%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+p {
+  line-height: 1.65;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--honey);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--periwinkle);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.torn-card {
+  background: var(--paper);
+  position: relative;
+  box-shadow: var(--shadow-paper);
+  border-radius: var(--radius-paper);
+}
+
+.torn-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(
+    0% 100%, 3% 40%, 7% 90%, 11% 30%, 16% 80%, 21% 20%, 27% 85%, 33% 35%,
+    39% 95%, 45% 25%, 51% 75%, 57% 15%, 63% 90%, 69% 40%, 75% 80%, 81% 20%,
+    87% 85%, 93% 30%, 100% 100%
+  );
+}
+
+.tape {
+  position: absolute;
+  width: 70px;
+  height: 26px;
+  background: var(--tape);
+  opacity: 0.85;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0px,
+    rgba(255, 255, 255, 0.15) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  padding: 28px 0 0;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand__mark {
+  font-size: 22px;
+  color: var(--marigold);
+  transform: rotate(-8deg);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--ink);
+}
+
+.site-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--marigold);
+  border-radius: 2px;
+}
+
+main {
+  flex: 1;
+}
+
+.site-footer {
+  padding: 32px 0 40px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 640px) {
+  .site-header__inner {
+    justify-content: center;
+    text-align: center;
+  }
+  .site-nav {
+    gap: 20px;
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0 20px;
+}
+
+.hero__floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__floater {
+  position: absolute;
+  animation: hero-float 6s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(8deg); }
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 640px;
+}
+
+.hero__eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.hero__subtitle {
+  margin: 22px auto 0;
+  max-width: 480px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero__jar {
+  margin: 56px auto 0;
+  width: 220px;
+}
+
+.jar-illustration {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 20px rgba(58, 50, 38, 0.15));
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 24px 0 8px;
+  }
+  .hero__jar {
+    width: 170px;
+    margin-top: 36px;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn--md {
+  padding: 13px 26px;
+}
+
+.btn--sm {
+  padding: 8px 16px;
+  font-size: 11px;
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(58, 50, 38, 0.25);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--paper-deep);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.btn--danger {
+  background: transparent;
+  color: #B4483A;
+  border-color: #B4483A;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #B4483A;
+  color: var(--paper);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+body{overflow:hidden;min-height:100vh}.hero__floater{animation:none}.hero__jar{width:158px;margin-top:15px}.hero{padding-top:24px}.hero__title{font-size:58px}.hero__subtitle{margin-top:12px}.hero__actions{margin-top:17px}.site-header{padding-top:21px}.hero__eyebrow{margin-bottom:12px}</style><body inert><header class="site-header">
+        <div class="container site-header__inner">
+          <a>
+            <span class="brand__mark" aria-hidden="true">
+              &#10022;
+            </span>
+            <span class="brand__name">My Jar of Stars</span>
+          </a>
+          <nav class="site-nav">
+            <a>
+              Open Jar
+            </a>
+            <a>
+              Create Star
+            </a>
+          </nav>
+        </div>
+      </header><section class="hero">
+      <div class="hero__floaters" aria-hidden="true">
+        <span class="hero__floater" style="top:12%;left:8%;color:var(--marigold);font-size:14px">★</span><span class="hero__floater" style="top:22%;left:88%;color:var(--rosewood);font-size:10px">★</span><span class="hero__floater" style="top:68%;left:5%;color:var(--periwinkle);font-size:12px">★</span><span class="hero__floater" style="top:78%;left:90%;color:var(--sage);font-size:16px">★</span><span class="hero__floater" style="top:8%;left:48%;color:var(--lilac);font-size:9px">★</span><span class="hero__floater" style="top:85%;left:45%;color:var(--honey);font-size:11px">★</span></div>
+
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">a quiet place for the good days</p>
+        <h1 class="hero__title">
+          Keep every little
+          <br />
+          moment of light.
+        </h1>
+        <p class="hero__subtitle">
+          Fold a memory into a paper star, drop it into your jar, and watch
+          your good days collect &mdash; one small light at a time.
+        </p>
+
+        <div class="hero__actions">
+          <span class="btn btn--md btn--primary">
+            Create a Star
+          </span>
+          <span class="btn btn--md btn--secondary">
+            Open the Jar
+          </span>
+        </div>
+
+        <div class="hero__jar" role="img" aria-label="Illustration of a glass jar filled with colorful paper stars">
+          <svg viewBox="0 0 260 300" class="jar-illustration">
+            <ellipse cx="130" cy="284" rx="70" ry="10" fill="rgba(58,50,38,0.08)" />
+            <path
+              d="M75 60 L75 40 Q75 24 91 24 L169 24 Q185 24 185 40 L185 60
+                 Q212 78 212 130 L212 230 Q212 268 174 268 L86 268
+                 Q48 268 48 230 L48 130 Q48 78 75 60 Z"
+              fill="rgba(255,255,255,0.35)"
+              stroke="var(--ink)"
+              stroke-opacity="0.5"
+              stroke-width="2.5"
+            />
+            <path
+              d="M75 40 Q75 24 91 24 L169 24 Q185 24 185 40 L185 58 L75 58 Z"
+              fill="var(--tape)"
+              stroke="var(--ink)"
+              stroke-opacity="0.5"
+              stroke-width="2.5"
+            />
+            <g>
+              <g transform="translate(95,150) rotate(-10)"><path d="M0 -14L4.1 -4.3L15 -4.3L6.4 2.3L9.5 12.7L0 6.5L-9.5 12.7L-6.4 2.3L-15 -4.3L-4.1 -4.3Z" fill="var(--rosewood)"/></g>
+              <g transform="translate(135,190) rotate(14)"><path d="M0 -16L4.7 -5L17 -5L7.3 2.6L10.9 14.5L0 7.4L-10.9 14.5L-7.3 2.6L-17 -5L-4.7 -5Z" fill="var(--periwinkle)"/></g>
+              <g transform="translate(160,140) rotate(-18)"><path d="M0 -12L3.5 -3.7L13 -3.7L5.5 2L8.2 11L0 5.6L-8.2 11L-5.5 2L-13 -3.7L-3.5 -3.7Z" fill="var(--marigold)"/></g>
+              <g transform="translate(110,210) rotate(6)"><path d="M0 -13L3.8 -4L14 -4L6 2.2L8.9 12L0 6.1L-8.9 12L-6 2.2L-14 -4L-3.8 -4Z" fill="var(--sage)"/></g>
+              <g transform="translate(150,225) rotate(-6)"><path d="M0 -11L3.2 -3.4L12 -3.4L5.1 1.9L7.6 10.2L0 5.2L-7.6 10.2L-5.1 1.9L-12 -3.4L-3.2 -3.4Z" fill="var(--lilac)"/></g>
+              <g transform="translate(125,165) rotate(20)"><path d="M0 -10L2.9 -3.1L11 -3.1L4.7 1.7L7 9.3L0 4.7L-7 9.3L-4.7 1.7L-11 -3.1L-2.9 -3.1Z" fill="var(--honey)"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section></body></html>
